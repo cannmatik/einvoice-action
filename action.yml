@@ -1,0 +1,46 @@
+name: 'Sorgera E-Invoice Compliance Check'
+description: 'Validate Peppol BIS 3.0/3.1, 7 PINT rule-packs, Germany ZUGFeRD/XRechnung, France Factur-X/CTC/Flux 10, and Poland KSeF FA(3) files in CI/CD.'
+author: 'Sorgera Yazılım Teknolojileri A.Ş.'
+branding:
+  icon: 'check-circle'
+  color: 'red'
+
+inputs:
+  files:
+    description: 'Newline or comma-separated invoice file paths, directories, or wildcard *.xml / *.pdf patterns'
+    required: true
+  standard:
+    description: 'Target standard: peppol, pint-ae, pint-aunz, pint-sg, pint-jp, pint-my, pint-om, pint-eu, germany, france, france-ereporting, ksef'
+    required: false
+    default: 'peppol'
+  version:
+    description: 'Optional ruleset version (e.g. 2026-05, 2026-11, 1.0.5, 1.4.1)'
+    required: false
+    default: ''
+  api-token:
+    description: 'Sorgera API token or Bearer secret (store in GitHub Secrets)'
+    required: true
+  base-url:
+    description: 'Sorgera API base URL'
+    required: false
+    default: 'https://services.sorgera.com'
+  fail-on-warning:
+    description: 'Fail the check when Schematron warnings are returned (true/false)'
+    required: false
+    default: 'false'
+
+outputs:
+  valid:
+    description: 'Whether all validated files passed compliance checks (true/false)'
+  total-files:
+    description: 'Number of matched invoice files checked'
+  passed-files:
+    description: 'Number of compliant files'
+  failed-files:
+    description: 'Number of failed or errored files'
+  report-json:
+    description: 'Structured JSON summary for downstream workflow steps'
+
+runs:
+  using: 'node20'
+  main: 'src/index.mjs'
