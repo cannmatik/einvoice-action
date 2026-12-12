@@ -1,5 +1,5 @@
 name: 'Sorgera E-Invoice Compliance Check'
-description: 'Validate Peppol BIS 3.0/3.1, 7 PINT rule-packs, Germany ZUGFeRD/XRechnung, France Factur-X/CTC/Flux 10, and Poland KSeF FA(3) files in CI/CD.'
+description: 'Validate Peppol BIS 3.0/3.1, 7 PINT packs, ZUGFeRD 2.5, Factur-X 1.09 & KSeF FA(3) e-invoices via Sorgera REST API v3.1.2.'
 author: 'Sorgera Yazılım Teknolojileri A.Ş.'
 branding:
   icon: 'check-circle'
@@ -21,7 +21,7 @@ inputs:
     description: 'Sorgera API token or Bearer secret (store in GitHub Secrets)'
     required: true
   base-url:
-    description: 'Sorgera API base URL'
+    description: 'Sorgera REST API v3.1.2 or On-Premise Engine v1.1.2 base URL'
     required: false
     default: 'https://services.sorgera.com'
   fail-on-warning:

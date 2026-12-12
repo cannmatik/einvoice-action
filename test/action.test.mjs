@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
+import { fileURLToPath } from 'node:url';
 import {
   buildStepSummaryMarkdown,
   expandInputFiles,
@@ -111,4 +112,27 @@ test('expandInputFiles and buildStepSummaryMarkdown format cleanly', () => {
   assert.match(md, /\| `a\.xml` \| PASS \| 0 \| 0 \| 2026-05 \|/);
 
   fs.rmSync(tmpDir, { recursive: true, force: true });
+});
+
+test('action.yml, package.json, and README.md align with unified release and obey Marketplace/typography rules', () => {
+  const pkgRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+  const actionYml = fs.readFileSync(path.join(pkgRoot, 'action.yml'), 'utf8');
+  const readme = fs.readFileSync(path.join(pkgRoot, 'README.md'), 'utf8');
+  const pkg = JSON.parse(fs.readFileSync(path.join(pkgRoot, 'package.json'), 'utf8'));
+
+  assert.equal(pkg.version, '1.1.2');
+  assert.equal(actionYml.includes('\u2014'), false, 'action.yml must contain zero em-dashes');
+  assert.equal(readme.includes('\u2014'), false, 'README.md must contain zero em-dashes');
+
+  const descMatch = actionYml.match(/^description:\s*'([^']+)'/m);
+  assert.ok(descMatch && descMatch[1].length <= 125, 'action.yml description must be <= 125 chars for GitHub Marketplace');
+  assert.match(descMatch[1], /v3\.1\.2/);
+
+  assert.match(readme, /v3\.1\.2/);
+  assert.match(readme, /v1\.1\.2/);
+  assert.match(readme, /v1\.2\.0/);
+  assert.match(readme, /12 annotated tools/);
+  assert.match(readme, /render_invoice_pdf/);
+  assert.match(readme, /\/white-label/);
+  assert.match(readme, /\/partners/);
 });
