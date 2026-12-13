@@ -120,7 +120,7 @@ test('action.yml, package.json, and README.md align with unified release and obe
   const readme = fs.readFileSync(path.join(pkgRoot, 'README.md'), 'utf8');
   const pkg = JSON.parse(fs.readFileSync(path.join(pkgRoot, 'package.json'), 'utf8'));
 
-  assert.equal(pkg.version, '1.1.2');
+  assert.equal(pkg.version, '1.1.3');
   assert.equal(actionYml.includes('\u2014'), false, 'action.yml must contain zero em-dashes');
   assert.equal(readme.includes('\u2014'), false, 'README.md must contain zero em-dashes');
 
