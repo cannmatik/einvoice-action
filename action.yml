@@ -21,7 +21,7 @@ inputs:
     description: 'Sorgera API token or Bearer secret (store in GitHub Secrets)'
     required: true
   base-url:
-    description: 'Sorgera REST API v3.1.2 or On-Premise Engine v1.1.2 base URL'
+    description: 'Sorgera REST API v3.1.2 or On-Premise Engine v1.1.6 base URL'
     required: false
     default: 'https://services.sorgera.com'
   fail-on-warning:

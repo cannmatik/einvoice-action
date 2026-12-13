@@ -1,7 +1,7 @@
 {
   "name": "sorgera-einvoice-action",
   "version": "1.1.2",
-  "description": "GitHub Action to validate Peppol BIS 3.0/3.1, 7 PINT rule-packs, ZUGFeRD 2.5, Factur-X 1.09.2 & KSeF FA(3) invoices via Sorgera REST API v3.1.2 or On-Premise Engine v1.1.2.",
+  "description": "GitHub Action to validate Peppol BIS 3.0/3.1, 7 PINT rule-packs, ZUGFeRD 2.5, Factur-X 1.09.2 & KSeF FA(3) invoices via Sorgera REST API v3.1.2 or On-Premise Engine v1.1.6.",
   "type": "module",
   "main": "src/index.mjs",
   "scripts": {

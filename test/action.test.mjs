@@ -129,9 +129,10 @@ test('action.yml, package.json, and README.md align with unified release and obe
   assert.match(descMatch[1], /v3\.1\.2/);
 
   assert.match(readme, /v3\.1\.2/);
-  assert.match(readme, /v1\.1\.2/);
-  assert.match(readme, /v1\.2\.0/);
-  assert.match(readme, /12 annotated tools/);
+  assert.match(readme, /v1\.1\.6/);
+  assert.match(readme, /v1\.1\.3 \(GitHub\)/);
+  assert.match(readme, /v1\.3\.0/);
+  assert.match(readme, /15 tools/);
   assert.match(readme, /render_invoice_pdf/);
   assert.match(readme, /\/white-label/);
   assert.match(readme, /\/partners/);
